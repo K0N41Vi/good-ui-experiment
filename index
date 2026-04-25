@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>アンケート（確認）</title>
+<style>
+body {
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #15202b;
+}
+
+.container {
+  width: 400px;
+  min-height: 300px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  text-align: center;
+  background-color: #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.screen {
+  display: none;
+}
+
+.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+h3 {
+  font-size: 24px;
+  margin-bottom: 30px;
+}
+
+label {
+  font-size: 17px;
+  display: block;
+  margin: 10px 0;
+}
+
+button {
+  margin-top: 40px;
+  padding: 15px;
+  font-size: 16px;
+  width: 200px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Good UI：完了を強調 */
+.complete {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+}
+
+/* 削除は弱く */
+.delete {
+  background-color: #eee;
+}
+
+/* 横並び */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.buttons button {
+  width: auto;
+  margin: 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- 質問 -->
+  <div class="screen active">
+    <h3>先ほどの回答完了ページには気づけましたか？</h3>
+    <label><input type="radio" name="q1"> はい</label>
+    <label><input type="radio" name="q1"> いいえ</label>
+  
+    <button onclick="showResult()">次へ</button>
+  </div>
+
+  <!-- Good UI 完了画面 -->
+  <div class="screen" id="result">
+    <h3>ご回答ありがとうございました</h3>
+    <p>内容を確認して完了してください</p>
+
+    <div class="buttons">
+      <button class="complete" onclick="finish()">完了する</button>
+      <button class="delete" onclick="cancel()">戻る</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showResult() {
+  document.querySelector(".screen").classList.remove("active");
+  document.getElementById("result").classList.add("active");
+}
+
+function finish() {
+  alert("送信完了しました！");
+}
+
+function cancel() {
+  alert("前の画面に戻ります");
+}
+</script>
+
+</body>
+</html>
