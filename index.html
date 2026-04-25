@@ -89,7 +89,7 @@ button {
 
   <!-- 質問 -->
   <div class="screen active">
-    <h3>先ほどの回答完了ページには気づけましたか？</h3>
+    <h3>先程の回答完了ページの罠に気づけましたか？</h3>
     <label><input type="radio" name="q1"> はい</label>
     <label><input type="radio" name="q1"> いいえ</label>
   
@@ -113,6 +113,11 @@ button {
 function showResult() {
   document.querySelector(".screen").classList.remove("active");
   document.getElementById("result").classList.add("active");
+}
+
+function cancel() {
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+  document.querySelector(".screen").classList.add("active");
 }
 
 function finish() {
